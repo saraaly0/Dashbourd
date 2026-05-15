@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My JS Mini-Projects</title>
+    <style>
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .projects-container {
+            display: flex;
+            gap: 30px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            width: 220px;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #38bdf8;
+            box-shadow: 0 15px 35px rgba(56, 189, 248, 0.3);
+        }
+
+        .icon { font-size: 50px; margin-bottom: 20px; }
+        .project-name { font-size: 1.2rem; font-weight: 600; text-align: center; }
+
+    </style>
+</head>
+<body>
+
+    <h1>Select a Mini-Project</h1>
+
+    <div class="projects-container">
+        
+        <a href="Todo.html" class="project-card">
+            <div class="icon">📝</div>
+            <div class="project-name">Todo List</div>
+        </a>
+
+        <a href="TableGenerator.html" class="project-card">
+            <div class="icon">📊</div>
+            <div class="project-name">Table Generator</div>
+        </a>
+
+        <a href="ModalPopup.html" class="project-card">
+            <div class="icon">🪟</div>
+            <div class="project-name">Modal Popup</div>
+        </a>
+
+    </div>
+
+</body>
+</html>

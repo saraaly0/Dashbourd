@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List CRUD</title>
+    <style>
+       
+        body {
+            background-color: #0f172a; 
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #1e293b;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid #334155;
+        }
+
+        h2 {
+            text-align: center;
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        /* منطقة الإدخال */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background-color: #0f172a;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #38bdf8;
+        }
+
+        button.add-btn {
+            padding: 10px 20px;
+            background-color: #38bdf8;
+            border: none;
+            border-radius: 6px;
+            color: #0f172a;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button.add-btn:hover {
+            background-color: #0ea5e9;
+        }
+
+        
+        #taskList {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .task-item {
+            background-color: #334155;
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .task-text {
+            flex: 1;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .edit-btn, .delete-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .edit-btn { color: #10b981; border: 1px solid #10b981; }
+        .edit-btn:hover { background: #10b981; color: white; }
+
+        .delete-btn { color: #f43f5e; border: 1px solid #f43f5e; }
+        .delete-btn:hover { background: #f43f5e; color: white; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>قائمة المهام (CRUD)</h2>
+    
+    <div class="input-group">
+        <input type="text" id="taskInput" placeholder="اكتب مهمة جديدة...">
+        <button class="add-btn" onclick="addTask()">إضافة</button>
+    </div>
+
+    <div id="taskList">
+        </div>
+</div>
+
+<script>
+    let tasks = [];
+    const list = document.getElementById('taskList');
+    const input = document.getElementById('taskInput');
+
+    // إنشاء مهمة
+    function addTask() {
+        if (input.value.trim() === "") {
+            alert("برجاء كتابة شيء ما!");
+            return;
+        }
+
+        const task = {
+            id: Date.now(),
+            text: input.value
+        };
+
+        tasks.push(task);
+        input.value = '';
+        renderTasks();
+    }
+
+    // عرض المهام
+    function renderTasks() {
+        list.innerHTML = '';
+        
+        tasks.forEach(task => {
+            const div = document.createElement('div');
+            div.className = 'task-item';
+            div.innerHTML = `
+                <span class="task-text">${task.text}</span>
+                <div class="actions">
+                    <button class="edit-btn" onclick="editTask(${task.id})">تعديل</button>
+                    <button class="delete-btn" onclick="deleteTask(${task.id})">حذف</button>
+                </div>
+            `;
+            list.appendChild(div);
+        });
+    }
+
+    
+    function editTask(id) {
+        const taskToUpdate = tasks.find(t => t.id === id);
+        const newText = prompt("تعديل المهمة:", taskToUpdate.text);
+        
+        if (newText !== null && newText.trim() !== "") {
+            tasks = tasks.map(task => 
+                task.id === id ? { ...task, text: newText } : task
+            );
+            renderTasks();
+        }
+    }
+
+    
+    function deleteTask(id) {
+        if(confirm("هل أنت متأكد من الحذف؟")) {
+            tasks = tasks.filter(task => task.id !== id);
+            renderTasks();
+        }
+    }
+
+    
+    input.addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            addTask();
+        }
+    });
+</script>
+
+</body>
+</html>
